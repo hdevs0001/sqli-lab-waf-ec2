@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>{{ heading }}</title>
+<style>
+body{font:16px system-ui;max-width:760px;margin:40px auto;padding:0 18px;background:#f5f7fb;color:#172033}
+.card{background:white;padding:22px;border-radius:12px;border:1px solid #dce2eb}
+label{display:block;margin-top:14px}input{padding:10px;width:min(100%,420px);box-sizing:border-box}
+button{margin-top:18px;padding:10px 16px;background:#173b70;color:white;border:0;border-radius:7px}
+.msg{padding:12px;background:#fff3e8;border-radius:8px;margin-top:14px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#101827;color:#d6e4ff;padding:14px;border-radius:8px}
+a{color:#174d91}
+</style></head><body>
+<p><a href="/">← Lab home</a></p><div class="card">
+<h1>{{ heading }}</h1>
+<form method="post">
+<label>Username<br><input name="username" autocomplete="off" required></label>
+<label>Password<br><input type="password" name="password" required></label>
+<button type="submit">Log in</button>
+</form>
+{% if message %}<div class="msg">{{ message }}</div>{% endif %}
+{% if query %}<h3>SQL query constructed by vulnerable route</h3><pre>{{ query }}</pre>{% endif %}
+{% if mode == "vulnerable" %}<p><b>Lab note:</b> This route concatenates raw input into SQL. Observe how input can change query logic.</p>
+{% else %}<p><b>Lab note:</b> This route uses bound parameters. Input is treated as data, not SQL code.</p>{% endif %}
+</div></body></html>
