@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>SQL Injection Training Lab</title>
+<style>
+body{font:16px system-ui;max-width:850px;margin:40px auto;padding:0 18px;background:#f5f7fb;color:#172033}
+.card{background:white;padding:22px;border-radius:12px;margin:16px 0;border:1px solid #dce2eb}
+a{display:inline-block;margin:8px 12px 8px 0;padding:10px 14px;background:#173b70;color:white;text-decoration:none;border-radius:7px}
+.note{color:#8b3d12;background:#fff3e8;padding:12px;border-radius:8px}
+</style></head><body>
+<h1>SQL Injection Training Lab</h1>
+<p>Use only in your own isolated EC2 lab. This app intentionally includes one vulnerable login and one parameterised login.</p>
+<div class="card">
+<h2>Choose a login</h2>
+<a href="/vulnerable-login">Vulnerable login</a>
+<a href="/secure-login">Secure login</a>
+<p>Seed account: <b>admin</b> / <b>LabPass123!</b></p>
+</div>
+<div class="card note"><b>Safety:</b> Do not expose this training app to the public internet. Restrict the EC2 security-group inbound rule to your own IP, and stop the app when finished.</div>
+{% if user %}<p>Current session: {{ user }} — <a href="/logout">Log out</a></p>{% endif %}
+</body></html>
